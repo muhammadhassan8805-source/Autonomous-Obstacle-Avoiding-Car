@@ -1,0 +1,56 @@
+Autonomous Obstacle-Avoiding Car
+An autonomous robotic vehicle designed and built around the Arduino Uno. This project navigates surrounding environments independently, using ultrasonic distance sensing combined with a dynamic servo sweep mechanism to detect obstacles and determine clear path directions in real time.
+
+📖 Project Overview
+Building this autonomous vehicle was an iterative process that involved overcoming multiple design challenges, including motor power constraints, sensor timing issues, and chassis wiring balance. After testing and troubleshooting various hardware configurations and code implementations, the final build delivers responsive collision avoidance and smooth navigation logic.
+
+🛠️ Hardware Components & Detailed Explanations
+1. Arduino Uno (Microcontroller Unit)
+Role: The main processing unit (brain) of the robot.
+
+Function: Executes the control algorithms written in C/C++. It processes incoming distance measurements from the ultrasonic sensor, decides the optimal navigation path, and sends control signals to the motor driver and servo motor.
+
+2. HC-SR04 Ultrasonic Sensor (Radar/Sensing)
+Role: Primary obstacle detection system.
+
+Function: Operates on the sonar principle by emitting ultrasonic high-frequency pulses (Trigger pin) and measuring the time taken for the echo to bounce back (Echo pin). The Arduino calculates the distance in centimeters using the speed of sound formula:
+
+Distance= 
+2
+Time×Speed of Sound
+​
+ 
+3. SG90 Micro Servo Motor
+Role: Dynamic radar rotation mechanism.
+
+Function: Mounts beneath the ultrasonic sensor to allow a 180 
+∘
+  field-of-view sweep. When an obstacle drops below the safety threshold distance ahead, the Arduino commands the servo to turn left (180 
+∘
+ ) and right (0 
+∘
+ ) to scan and evaluate the clearest route before turning.
+
+4. L298N Dual H-Bridge Motor Driver
+Role: High-current power and direction interface.
+
+Function: Acts as the power bridge between the low-voltage Arduino logic pins (5V) and high-draw DC motors. Using dual H-bridge circuits, it allows independent control over motor rotation direction (clockwise/counter-clockwise) and speed adjustment using Pulse Width Modulation (PWM).
+
+5. Chassis & Gear Motors
+Role: Vehicle frame and locomotion.
+
+Function: Uses a dual-wheel DC gear motor setup with a swivel caster wheel for differential steering. Reversing one motor relative to the other allows the car to make sharp, on-the-spot turns when dodging obstacles.
+
+⚡ Circuit & Control Logic Summary
+         +-------------------+
+         |   Arduino Uno     |
+         +---------+---------+
+                   |
+   +---------------+---------------+
+   |               |               |
+   v               v               v
+[HC-SR04]      [Servo]       [L298N Driver]
+ (Radar)       (Sweep)        (H-Bridge)
+                                   |
+                                   v
+                             [DC Motors]
